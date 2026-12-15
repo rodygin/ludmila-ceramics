@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Людмила Родыгина — керамика</title>
+  <meta name="description" content="Людмила Родыгина — керамист. Серия керамических котов по имени Стив: ручная роспись, каждый — единственный.">
+  <meta property="og:title" content="Людмила Родыгина — керамика">
+  <meta property="og:description" content="Серия керамических котов по имени Стив.">
+  <meta property="og:image" content="img/bubenchiki-1.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="#top" aria-label="Людмила Родыгина — на главную">
+      <span class="logo__name">Людмила<br>Родыгина</span>
+      <span class="logo__sub">керамика</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="menu" id="menu" aria-hidden="true">
+    <a href="#hello">Привет</a>
+    <a href="#cats">Коты</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+
+  <main id="top">
+
+    <!-- Приветствие -->
+    <section class="hello" id="hello">
+      <img class="hello__photo" src="img/ludmila.jpg" alt="Людмила за работой в мастерской" width="640" height="640">
+      <p class="eyebrow">керамист</p>
+      <h1 class="hello__title">Привет!</h1>
+      <p class="hello__text">
+        Меня зовут Люда и мне всю жизнь нравилась керамика. Я начала ей заниматься несколько лет назад
+        и недавно сделала свою первую полноценную серию котов по имени&nbsp;Стив.
+        Мне очень нравится, надеюсь, тебе понравится тоже!
+      </p>
+      <a class="hello__more" href="#cats" aria-label="К работам">
+        <span>смотреть котов</span>
+        <svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 1v15M1.5 10.5 7 16l5.500-5.500"/></svg>
+      </a>
+    </section>
+
+    <!-- Работы -->
+    <section class="cats" id="cats">
+      <h2 class="section-title">Коты по имени Стив</h2>
+      <p class="section-lead">
+        Каждый Стив расписан вручную и существует в единственном экземпляре.
+        Рост — с ладонь, характер — свой.
+      </p>
+
+      <div class="grid">
+
+        <article class="card" data-name="Стив с бубенчиками">
+          <div class="card__gallery">
+            <button class="card__main" type="button" aria-label="Открыть фото: Стив с бубенчиками">
+              <img src="img/bubenchiki-1.jpg" alt="Керамический кот Стив с бубенчиками: белый, в оранжевом шутовском воротнике с кристаллами" loading="lazy" width="960" height="1280">
+            </button>
+            <div class="card__thumbs">
+              <button type="button" class="is-active" data-src="img/bubenchiki-1.jpg" data-alt="Стив с бубенчиками, вид спереди" aria-label="Вид спереди"><img src="img/bubenchiki-1.jpg" alt="" loading="lazy"></button>
+              <button type="button" data-src="img/bubenchiki-2.jpg" data-alt="Стив с бубенчиками, вид сзади" aria-label="Вид сзади"><img src="img/bubenchiki-2.jpg" alt="" loading="lazy"></button>
+            </div>
+          </div>
+          <h3 class="card__title">Стив с бубенчиками</h3>
+          <p class="card__price"><s>7 000 ₽</s> <b>5 000 ₽</b></p>
+          <a class="btn" href="#contacts">Хочу такого</a>
+        </article>
+
+        <article class="card" data-name="Стив полосатый">
+          <div class="card__gallery">
+            <button class="card__main" type="button" aria-label="Открыть фото: Стив полосатый">
+              <img src="img/polosatyj-1.jpg" alt="Керамический кот Стив полосатый: белый, в синюю полоску, с зелёными глазами" loading="lazy" width="960" height="1280">
+            </button>
+            <div class="card__thumbs">
+              <button type="button" class="is-active" data-src="img/polosatyj-1.jpg" data-alt="Стив полосатый, вид спереди" aria-label="Вид спереди"><img src="img/polosatyj-1.jpg" alt="" loading="lazy"></button>
+              <button type="button" data-src="img/polosatyj-2.jpg" data-alt="Стив полосатый, вид сбоку" aria-label="Вид сбоку"><img src="img/polosatyj-2.jpg" alt="" loading="lazy"></button>
+            </div>
+          </div>
+          <h3 class="card__title">Стив полосатый</h3>
+          <p class="card__price"><s>7 000 ₽</s> <b>5 000 ₽</b></p>
+          <a class="btn" href="#contacts">Хочу такого</a>
+        </article>
+
+        <article class="card" data-name="Стив в зелёную полоску">
+          <div class="card__gallery">
+            <button class="card__main" type="button" aria-label="Открыть фото: Стив в зелёную полоску">
+              <img src="img/zelenyj-1.jpg" alt="Керамический кот Стив в зелёную полоску: белый, с тёмно-зелёными штрихами и румяными щеками" loading="lazy" width="960" height="1280">
+            </button>
+            <div class="card__thumbs">
+              <button type="button" class="is-active" data-src="img/zelenyj-1.jpg" data-alt="Стив в зелёную полоску, вид спереди" aria-label="Вид спереди"><img src="img/zelenyj-1.jpg" alt="" loading="lazy"></button>
+              <button type="button" data-src="img/zelenyj-2.jpg" data-alt="Стив в зелёную полоску, вид сбоку" aria-label="Вид сбоку"><img src="img/zelenyj-2.jpg" alt="" loading="lazy"></button>
+            </div>
+          </div>
+          <h3 class="card__title">Стив в зелёную полоску</h3>
+          <p class="card__price"><s>7 000 ₽</s> <b>5 000 ₽</b></p>
+          <a class="btn" href="#contacts">Хочу такого</a>
+        </article>
+
+        <article class="card" data-name="Стив пятнистый">
+          <div class="card__gallery">
+            <button class="card__main" type="button" aria-label="Открыть фото: Стив пятнистый">
+              <img src="img/pyatnistyj-1.jpg" alt="Керамический кот Стив пятнистый: белый, с чёрными штрихованными пятнами и большими глазами" loading="lazy" width="960" height="1280">
+            </button>
+            <div class="card__thumbs">
+              <button type="button" class="is-active" data-src="img/pyatnistyj-1.jpg" data-alt="Стив пятнистый, вид спереди" aria-label="Вид спереди"><img src="img/pyatnistyj-1.jpg" alt="" loading="lazy"></button>
+              <button type="button" data-src="img/pyatnistyj-2.jpg" data-alt="Стив пятнистый, вид сбоку" aria-label="Вид сбоку"><img src="img/pyatnistyj-2.jpg" alt="" loading="lazy"></button>
+            </div>
+          </div>
+          <h3 class="card__title">Стив пятнистый</h3>
+          <p class="card__price"><s>7 000 ₽</s> <b>5 000 ₽</b></p>
+          <a class="btn" href="#contacts">Хочу такого</a>
+        </article>
+
+      </div>
+
+      <p class="note">Сейчас у каждого Стива цена знакомства — 5&nbsp;000&nbsp;₽ вместо 7&nbsp;000&nbsp;₽.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer" id="contacts">
+    <h2 class="footer__title">Написать Люде</h2>
+    <p class="footer__text">Если кто-то из Стивов вам приглянулся — напишите, договоримся.</p>
+    <ul class="footer__links">
+      <li><a href="https://t.me/lyudmilayak" target="_blank" rel="noopener">Telegram</a></li>
+      <li><a href="tel:+79672332490">+7 967 233 24 90</a></li>
+    </ul>
+    <p class="footer__copy">© 2026 Людмила Родыгина</p>
+  </footer>
+
+  <!-- Просмотр фото -->
+  <dialog class="lightbox" id="lightbox" aria-label="Просмотр фото">
+    <button class="lightbox__close" type="button" aria-label="Закрыть">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-cap"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Следующее фото">›</button>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

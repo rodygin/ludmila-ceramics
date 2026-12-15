@@ -1,0 +1,184 @@
+/* Людмила Родыгина — керамика.
+   Вёрстка по мотивам vazanevaza.ru: белое поле, крупная шапка, бургер,
+   засечные заголовки, спокойная сетка карточек. */
+
+:root {
+  --bg: #fffdf9;
+  --ink: #2a2a2a;
+  --muted: #7a756e;
+  --line: #e9e4db;
+  --accent: #2f4aa0;      /* кобальт — как полоски на Стиве */
+  --accent-soft: #eef1fa;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ---------- Шапка ---------- */
+.header {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 6vw;
+  background: rgba(255, 253, 249, .92);
+  backdrop-filter: blur(6px);
+}
+.logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1.05; }
+.logo__name { font-family: var(--serif); font-size: 22px; letter-spacing: .02em; }
+.logo__sub { font-size: 9px; letter-spacing: .38em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+.burger { width: 40px; height: 40px; position: relative; z-index: 31; }
+.burger span {
+  position: absolute; left: 8px; right: 8px; height: 1.5px; background: var(--ink);
+  transition: transform .3s, top .3s;
+}
+.burger span:nth-child(1) { top: 15px; }
+.burger span:nth-child(2) { top: 24px; }
+.burger[aria-expanded="true"] span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { top: 20px; transform: rotate(-45deg); }
+
+/* ---------- Меню (во весь экран) ---------- */
+.menu {
+  position: fixed; inset: 0; z-index: 30;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  background: var(--bg);
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+.menu.is-open { opacity: 1; visibility: visible; }
+.menu a {
+  font-family: var(--serif); font-size: clamp(30px, 6vw, 48px);
+  text-decoration: none; transition: color .2s;
+}
+.menu a:hover { color: var(--accent); }
+body.menu-open { overflow: hidden; }
+/* шапка поверх меню, чтобы крестик было видно */
+body.menu-open .header { z-index: 32; background: transparent; backdrop-filter: none; }
+
+/* ---------- Приветствие ---------- */
+.hello {
+  max-width: 640px; margin: 0 auto; padding: 40px 6vw 90px;
+  text-align: center;
+}
+.hello__photo {
+  width: min(280px, 70vw); aspect-ratio: 1; object-fit: cover;
+  margin: 0 auto 36px;
+  border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;   /* мягкая «галька» */
+  box-shadow: 0 0 0 8px var(--accent-soft);
+}
+.eyebrow { font-size: 10px; letter-spacing: .38em; text-transform: uppercase; color: var(--muted); }
+.hello__title {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 7vw, 60px);
+  line-height: 1.1; margin: 10px 0 22px;
+}
+.hello__text {
+  font-family: var(--serif); font-style: italic; font-size: clamp(18px, 2.4vw, 22px);
+  line-height: 1.7; color: #444;
+}
+.hello__more {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+  margin-top: 44px; text-decoration: none; color: var(--muted);
+  font-size: 10px; letter-spacing: .3em; text-transform: uppercase;
+}
+.hello__more svg { animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+/* ---------- Работы ---------- */
+.cats { padding: 30px 6vw 100px; max-width: 1180px; margin: 0 auto; }
+.section-title {
+  font-family: var(--serif); font-weight: 400; text-align: center;
+  font-size: clamp(30px, 4.5vw, 42px);
+}
+.section-lead {
+  max-width: 460px; margin: 14px auto 60px; text-align: center; color: var(--muted);
+}
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 70px 48px; }
+
+.card { display: flex; flex-direction: column; }
+.card__main {
+  display: block; width: 100%; aspect-ratio: 1; overflow: hidden;
+  background: #f1ece3; border-radius: 4px; cursor: zoom-in;
+}
+.card__main img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 66%; transition: transform .6s ease; }
+.card__main:hover img { transform: scale(1.03); }
+.card__thumbs { display: flex; gap: 10px; margin-top: 10px; }
+.card__thumbs button {
+  width: 64px; aspect-ratio: 1; border-radius: 3px; overflow: hidden;
+  opacity: .55; outline: 1.5px solid transparent; outline-offset: 2px;
+  transition: opacity .2s, outline-color .2s;
+}
+.card__thumbs button:hover { opacity: .9; }
+.card__thumbs button.is-active { opacity: 1; outline-color: var(--ink); }
+.card__thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+.card__title { font-family: var(--serif); font-weight: 400; font-size: 26px; margin-top: 22px; }
+.card__price { margin: 6px 0 20px; font-size: 18px; }
+.card__price s { color: var(--muted); margin-right: 8px; }
+.card__price b { font-weight: 500; color: var(--accent); }
+
+.btn {
+  align-self: flex-start;
+  display: inline-block; padding: 14px 38px; border-radius: 999px;
+  background: var(--ink); color: #fff; text-decoration: none;
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+  transition: background .25s, transform .25s;
+}
+.btn:hover { background: var(--accent); transform: translateY(-2px); }
+
+.note { text-align: center; margin-top: 70px; color: var(--muted); font-size: 14px; }
+
+/* ---------- Подвал ---------- */
+.footer { background: var(--accent-soft); text-align: center; padding: 80px 6vw 50px; }
+.footer__title { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4vw, 38px); }
+.footer__text { margin: 12px auto 28px; max-width: 420px; color: #555; }
+.footer__links { list-style: none; display: flex; gap: 32px; justify-content: center; }
+.footer__links a {
+  font-size: 12px; letter-spacing: .22em; text-transform: uppercase; text-decoration: none;
+  border-bottom: 1px solid currentColor; padding-bottom: 3px;
+}
+.footer__links a:hover { color: var(--accent); }
+.footer__copy { margin-top: 60px; font-size: 12px; color: var(--muted); }
+
+/* ---------- Просмотр фото ---------- */
+.lightbox {
+  border: 0; padding: 0; background: transparent;
+  width: 100vw; height: 100vh; max-width: none; max-height: none;
+  align-items: center; justify-content: center;
+}
+.lightbox[open] { display: flex; }
+.lightbox::backdrop { background: rgba(20, 20, 20, .88); }
+.lightbox figure { text-align: center; max-width: 90vw; }
+.lightbox img { max-height: 82vh; max-width: 90vw; width: auto; margin: 0 auto; border-radius: 4px; }
+.lightbox figcaption { color: #ddd; margin-top: 14px; font-size: 14px; }
+.lightbox__close, .lightbox__nav { position: absolute; color: #fff; font-size: 44px; line-height: 1; padding: 14px 20px; opacity: .8; }
+.lightbox__close:hover, .lightbox__nav:hover { opacity: 1; }
+.lightbox__close { top: 10px; right: 14px; }
+.lightbox__nav { top: 50%; transform: translateY(-50%); }
+.lightbox__nav--prev { left: 6px; }
+.lightbox__nav--next { right: 6px; }
+
+/* ---------- Телефон ---------- */
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; gap: 64px; }
+  .header { padding: 14px 5vw; }
+  .logo__name { font-size: 19px; }
+  .hello { padding-bottom: 70px; }
+  .lightbox__nav { font-size: 36px; padding: 10px 12px; }
+}
+
+/* уважаем просьбу «меньше анимации» */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
